@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256">
+  <defs>
+    <clipPath id="fc"><path d="M0,0 C-17,-22 -17,-64 0,-88 C17,-64 17,-22 0,0Z"/></clipPath>
+    <g id="feather">
+      <g clip-path="url(#fc)">
+        <rect x="-20" y="-95" width="40" height="100" fill="#F28A1E"/>
+        <rect x="0" y="-95" width="20" height="100" fill="#E0761A"/>
+        <rect x="-20" y="-66" width="40" height="7" fill="#FFF4E6"/>
+        <rect x="-20" y="-95" width="40" height="29" fill="#2A211F"/>
+      </g>
+    </g>
+  </defs>
+    <!-- tail -->
+    <path d="M196,176 C222,178 244,196 250,222 C232,214 212,206 190,200Z" fill="#2A211F"/>
+    <path d="M214,186 C228,192 238,202 242,212 L234,209 C228,200 220,194 210,191Z" fill="#FFF4E6"/>
+    <!-- legs -->
+    <path d="M132,214 l-4,20 M156,214 l2,20" stroke="#3A2A24" stroke-width="7" stroke-linecap="round"/>
+    <path d="M118,236 h18 M148,236 h18" stroke="#3A2A24" stroke-width="7" stroke-linecap="round"/>
+    <!-- body -->
+    <ellipse cx="152" cy="168" rx="64" ry="54" fill="#E8A066"/>
+    <ellipse cx="134" cy="184" rx="40" ry="32" fill="#F7C99C"/>
+    <!-- wing -->
+    <clipPath id="wc"><path d="M146,146 C180,128 222,144 224,186 C200,204 162,200 146,184 C138,172 138,156 146,146Z"/></clipPath>
+    <g clip-path="url(#wc)">
+      <rect x="130" y="120" width="110" height="100" fill="#2A211F"/>
+      <path d="M150,158 C176,150 204,156 228,170 L228,178 C204,165 176,160 150,166Z" fill="#FFF4E6"/>
+      <path d="M156,178 C180,172 204,178 228,192 L228,200 C204,187 180,181 156,186Z" fill="#FFF4E6"/>
+      <path d="M170,140 C190,136 210,142 228,152 L228,159 C210,149 190,144 170,147Z" fill="#FFF4E6"/>
+    </g>
+    <!-- crest -->
+    <use xlink:href="#feather" transform="translate(91.5,74.4) rotate(-38) scale(0.6)"/>
+    <use xlink:href="#feather" transform="translate(99.7,69.8) rotate(-20) scale(0.68)"/>
+    <use xlink:href="#feather" transform="translate(109.0,68.0) rotate(-2) scale(0.74)"/>
+    <use xlink:href="#feather" transform="translate(118.3,69.2) rotate(16) scale(0.76)"/>
+    <use xlink:href="#feather" transform="translate(126.8,73.1) rotate(34) scale(0.73)"/>
+    <use xlink:href="#feather" transform="translate(133.6,79.5) rotate(52) scale(0.67)"/>
+    <use xlink:href="#feather" transform="translate(138.2,87.7) rotate(70) scale(0.58)"/>
+    <!-- head -->
+    <circle cx="110" cy="98" r="46" fill="#F4B37C"/>
+    <path d="M76,96 C54,102 34,118 20,144 C40,126 56,116 80,111Z" fill="#3A2A24"/>
+    <circle cx="96" cy="90" r="16.5" fill="#FFFFFF"/>
+    <circle cx="92" cy="92" r="9.5" fill="#1E1715"/>
+    <circle cx="89" cy="88" r="3.6" fill="#FFFFFF"/>
+    <ellipse cx="117" cy="113" rx="9" ry="5.5" fill="#EE7F5E" opacity=".5"/>
+</svg>

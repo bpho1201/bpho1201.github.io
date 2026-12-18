@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" id="hd-vp" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15123A">
+  <meta name="description" content="هدهد: آموزش و تمرین ادبیات فارسی دوازدهم، قدم‌به‌قدم تا امتحان نهایی">
+  <title>هدهد | ادبیات فارسی دوازدهم؛ قدم‌به‌قدم تا نهایی</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="هدهد">
+  <link rel="stylesheet" href="css/app.css">
+  <script>try{if(!localStorage.getItem('adabiat12.v311.v1')){var __o=JSON.parse(localStorage.getItem('adabiat12.v1.state')||'null');if(__o){__o.theme='dark';localStorage.setItem('adabiat12.v1.state',JSON.stringify(__o));}var __u=JSON.parse(localStorage.getItem('adabiat12.ui.v1')||'null');if(__u){__u.mode='tab';localStorage.setItem('adabiat12.ui.v1',JSON.stringify(__u));}localStorage.setItem('adabiat12.v311.v1','1');}}catch(e){}</script>
+  <script>
+    /* تم را پیش از بارگذاری محتوا روی صفحه‌ی آغاز اعمال کن (بدون پرش رنگ) */
+    window.__hdStart = Date.now();
+    /* کاهش حرکت پیش از نمایش صفحه‌ی آغاز (۲.۳): بال‌زدن هدهد با تنظیم «کاهش حرکت» متوقف می‌شود */
+    try { var __p = JSON.parse(localStorage.getItem('adabiat12.prefs.v1') || 'null'); if (__p && __p.reduce === true) document.documentElement.classList.add('rm'); } catch (e) {}
+    /* ۳.۷: چیدمان یکسان گوشی و تبلت — کل رابط با zoom روی <html> متناسب با عرض بزرگ می‌شود (طراحی بر پایه‌ی ۴۱۲px)؛
+       حالت خوابیده‌ی پهن: ستون ۶۰۰ واحدی وسط صفحه با مقیاس بر اساس ارتفاع. ضریب «اندازه‌ی نوشته» از adabiat12.ui.v1 → fs.
+       --vh100/--vw100: ارتفاع/عرض صفحه به واحد CSS بعد از zoom (vh/vw در zoom بزرگ‌نمایی می‌شوند). */
+    /* ۳.۷.۱: به جای CSS zoom (که در WebView قدیمی لمس/کیبورد فیلدها را خراب می‌کرد) مقیاس با viewport بومی:
+       عرض viewport = عرض صفحه ÷ ضریب؛ WebView (useWideViewPort + loadWithOverviewMode) خودش بزرگ می‌کند.
+       فقط با تغییر جهت/اندازه‌ی واقعی صفحه دوباره حساب می‌شود، نه با باز شدن کیبورد. */
+    (function () {
+      var de = document.documentElement, last = '', vp = document.getElementById('hd-vp');
+      function fs() { try { var u = JSON.parse(localStorage.getItem('adabiat12.ui.v1') || 'null'); var f = u && +u.fs; return f >= .8 && f <= 1.3 ? f : 1; } catch (e) { return 1; } }
+      function mode() { try { var u = JSON.parse(localStorage.getItem('adabiat12.ui.v1') || 'null'); return u && u.mode === 'phone' ? 'phone' : 'tab'; } catch (e) { return 'tab'; } }
+      function dims() {
+        var sw = screen.width || 412, sh = screen.height || 800;
+        var o = (window.screen.orientation && screen.orientation.type) || '';
+        var landO = o ? o.indexOf('landscape') === 0 : (window.orientation === 90 || window.orientation === -90);
+        if (landO && sw < sh) { var t = sw; sw = sh; sh = t; }
+        if (!landO && o && sw > sh) { var t2 = sw; sw = sh; sh = t2; }
+        return [sw, sh];
+      }
+      var WEB = !window.HodhodNative;
+      function fit() {
+        if (WEB) {
+          var W0 = window.innerWidth || 412, H0 = window.innerHeight || 800, wide = W0 >= 720;
+          var key0 = 'web' + W0 + 'x' + H0; if (key0 === last) return; last = key0;
+          de.style.setProperty('--z', 1); de.style.setProperty('--vh100', '100vh'); de.style.setProperty('--vw100', '100vw');
+          de.style.setProperty('--colw', wide ? '600px' : 'none');
+          de.classList.toggle('land', wide); de.classList.toggle('tab', false); de.classList.add('web');
+          de.classList.toggle('narrow', !wide && W0 < 400); de.classList.toggle('xnarrow', !wide && W0 < 361);
+          var f0 = fs(); de.style.zoom = f0 !== 1 ? String(f0) : '';
+          window.__hdZ = 1; return;
+        }
+        var d = dims(), W = d[0], H = d[1], tab = mode() === 'tab', land = !tab && W > H && W > 900;
+        var z = tab ? Math.max(1, Math.min(W, H) / 640) : land ? Math.min(1.625, Math.max(1, H / 640)) : Math.min(1.625, Math.max(1, W / 412));
+        z *= fs();
+        if (W / z < 300) z = W / 300;
+        var vw = Math.round(W / z);
+        var key = W + 'x' + H + ':' + vw; if (key === last) return; last = key;
+        if (vp && !WEB) vp.setAttribute('content', 'width=' + vw + ', user-scalable=no, viewport-fit=cover');
+        de.style.zoom = '';
+        de.style.setProperty('--z', 1);
+        de.style.setProperty('--vh100', '100vh');
+        de.style.setProperty('--vw100', '100vw');
+        de.style.setProperty('--colw', land ? '600px' : 'none');
+        de.classList.toggle('land', land);
+        de.classList.toggle('tab', tab);
+        de.classList.toggle('narrow', !land && !tab && vw < 400);
+        de.classList.toggle('xnarrow', !land && !tab && vw < 361);
+        window.__hdZ = 1;
+      }
+      window.__hdFit = function () { last = ''; fit(); window.dispatchEvent(new Event('hdfit')); };
+      fit();
+      function maybe() { var o = last; fit(); if (o !== last) window.dispatchEvent(new Event('hdfit')); }
+      window.addEventListener('orientationchange', function () { setTimeout(maybe, 150); });
+      if (window.screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', function () { setTimeout(maybe, 150); });
+      window.addEventListener('resize', function () { setTimeout(maybe, 50); });
+    })();
+    /* ۳.۹: یک‌بار برای همه — حالت شب و چیدمان تبلت پیش‌فرض می‌شوند (بعدش انتخاب کاربر محترم است) */
+    try { if (!localStorage.getItem('adabiat12.v39.v1')) { var __o = JSON.parse(localStorage.getItem('adabiat12.v1.state') || 'null'); if (__o) { __o.theme = 'dark'; localStorage.setItem('adabiat12.v1.state', JSON.stringify(__o)); }
+      var __u = JSON.parse(localStorage.getItem('adabiat12.ui.v1') || 'null'); if (__u && __u.mode) { delete __u.mode; localStorage.setItem('adabiat12.ui.v1', JSON.stringify(__u)); } localStorage.setItem('adabiat12.v39.v1', '1'); } } catch (e) {}
+    if (window.__hdFit) { try { window.__hdFit(); } catch (e) {} }
+    try { var __s = JSON.parse(localStorage.getItem('adabiat12.v1.state') || 'null'); document.documentElement.setAttribute('data-theme', __s && __s.theme ? __s.theme : 'dark'); } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-in">
+      <svg class="splash-bird sb-svg" viewBox="0 0 256 256" width="148" height="148" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><clipPath id="sp-fc"><path d="M0,0 C-17,-22 -17,-64 0,-88 C17,-64 17,-22 0,0Z"/></clipPath><g id="sp-feather"><g clip-path="url(#sp-fc)"><rect x="-20" y="-95" width="40" height="100" fill="#F28A1E"/><rect x="0" y="-95" width="20" height="100" fill="#E0761A"/><rect x="-20" y="-66" width="40" height="7" fill="#FFF4E6"/><rect x="-20" y="-95" width="40" height="29" fill="#2A211F"/></g></g><clipPath id="sp-wc"><path d="M146,146 C180,128 222,144 224,186 C200,204 162,200 146,184 C138,172 138,156 146,146Z"/></clipPath><g id="sp-wing" clip-path="url(#sp-wc)"><rect x="130" y="120" width="110" height="100" fill="#2A211F"/><path d="M150,158 C176,150 204,156 228,170 L228,178 C204,165 176,160 150,166Z" fill="#FFF4E6"/><path d="M156,178 C180,172 204,178 228,192 L228,200 C204,187 180,181 156,186Z" fill="#FFF4E6"/><path d="M170,140 C190,136 210,142 228,152 L228,159 C210,149 190,144 170,147Z" fill="#FFF4E6"/></g></defs><g class="sp-all"><g class="sp-wing2"><use xlink:href="#sp-wing"/></g><path d="M196,176 C222,178 244,196 250,222 C232,214 212,206 190,200Z" fill="#2A211F"/><path d="M214,186 C228,192 238,202 242,212 L234,209 C228,200 220,194 210,191Z" fill="#FFF4E6"/><path d="M132,214 l-4,20 M156,214 l2,20" stroke="#3A2A24" stroke-width="7" stroke-linecap="round"/><path d="M118,236 h18 M148,236 h18" stroke="#3A2A24" stroke-width="7" stroke-linecap="round"/><ellipse cx="152" cy="168" rx="64" ry="54" fill="#E8A066"/><ellipse cx="134" cy="184" rx="40" ry="32" fill="#F7C99C"/><g class="sp-wing"><use xlink:href="#sp-wing"/></g><g class="sp-crest"><use xlink:href="#sp-feather" transform="translate(91.5,74.4) rotate(-38) scale(0.6)"/><use xlink:href="#sp-feather" transform="translate(99.7,69.8) rotate(-20) scale(0.68)"/><use xlink:href="#sp-feather" transform="translate(109.0,68.0) rotate(-2) scale(0.74)"/><use xlink:href="#sp-feather" transform="translate(118.3,69.2) rotate(16) scale(0.76)"/><use xlink:href="#sp-feather" transform="translate(126.8,73.1) rotate(34) scale(0.73)"/><use xlink:href="#sp-feather" transform="translate(133.6,79.5) rotate(52) scale(0.67)"/><use xlink:href="#sp-feather" transform="translate(138.2,87.7) rotate(70) scale(0.58)"/></g><circle cx="110" cy="98" r="46" fill="#F4B37C"/><path d="M76,96 C54,102 34,118 20,144 C40,126 56,116 80,111Z" fill="#3A2A24"/><circle cx="96" cy="90" r="16.5" fill="#FFFFFF"/><circle cx="92" cy="92" r="9.5" fill="#1E1715"/><circle cx="89" cy="88" r="3.6" fill="#FFFFFF"/><ellipse cx="117" cy="113" rx="9" ry="5.5" fill="#EE7F5E" opacity=".5"/></g></svg>
+      <div class="splash-name">هدهد</div><div class="splash-en">HodHod</div>
+      <div class="splash-sub">ادبیات فارسی دوازدهم</div>
+      <div class="splash-tag">قدم‌به‌قدم تا نهایی</div>
+    </div>
+  </div>
+  <main class="app" id="app"><div class="skel" aria-hidden="true"><div class="sk" style="height:52px;width:60%"></div><div class="sk-row"><div class="sk" style="height:64px"></div><div class="sk" style="height:64px"></div><div class="sk" style="height:64px"></div></div><div class="sk" style="height:170px"></div><div class="sk" style="height:72px"></div><div class="sk-row"><div class="sk" style="height:130px"></div><div class="sk" style="height:130px"></div></div></div></main>
+  <noscript>برای اجرای برنامه، جاوااسکریپت را فعال کنید.</noscript>
+
+  <!-- هسته -->
+  <script src="js/art.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/modules.js"></script>
+  <!-- محتوای ماژول دستور زبان -->
+  <script src="js/content/grammar-u1.js"></script>
+  <script src="js/content/grammar-u2.js"></script>
+  <script src="js/content/grammar-u3.js"></script>
+  <script src="js/content/grammar-u4.js"></script>
+  <script src="js/content/grammar-u5.js"></script>
+  <script src="js/content/grammar-u6.js"></script>
+  <!-- ماژول‌های بعدی را اینجا اضافه کنید، مثلاً: <script src="js/content/arayeh-u1.js"></script> -->
+  <script src="js/content/arayeh-u1.js"></script>
+  <script src="js/content/arayeh-u2.js"></script>
+  <script src="js/content/arayeh-u3.js"></script>
+  <script src="js/content/arayeh-u4.js"></script>
+  <script src="js/content/arayeh-u5.js"></script>
+  <script src="js/content/arayeh-u6.js"></script>
+  <script src="js/content/arayeh-u7.js"></script>
+  <script src="js/content/tarikh-u1.js"></script>
+  <script src="js/content/tarikh-u2.js"></script>
+  <script src="js/content/tarikh-u3.js"></script>
+  <script src="js/content/kenayeh-u1.js"></script>
+  <script src="js/content/kenayeh-u2.js"></script>
+  <script src="js/content/kenayeh-u3.js"></script>
+  <script src="js/content/kenayeh-u4.js"></script>
+  <script src="js/content/dars-setayesh.js"></script>
+  <script src="js/content/dars-d01.js"></script>
+  <script src="js/content/dars-d02.js"></script>
+  <script src="js/content/dars-d03.js"></script>
+  <script src="js/content/dars-d04.js"></script>
+  <script src="js/content/dars-d05.js"></script>
+  <script src="js/content/dars-d06.js"></script>
+  <script src="js/content/dars-d07.js"></script>
+  <script src="js/content/dars-d08.js"></script>
+  <script src="js/content/dars-d09.js"></script>
+  <script src="js/content/dars-d10.js"></script>
+  <script src="js/content/dars-d11.js"></script>
+  <script src="js/content/dars-d12.js"></script>
+  <script src="js/content/dars-d13.js"></script>
+  <script src="js/content/dars-d14.js"></script>
+  <script src="js/content/dars-d15.js"></script>
+  <script src="js/content/dars-d16.js"></script>
+  <script src="js/content/dars-d17.js"></script>
+  <script src="js/content/dars-d18.js"></script>
+  <script src="js/content/dars-niyayesh.js"></script>
+  <script src="js/content/bank-rahnama.js"></script>
+  <script src="js/content/azmoon-s01.js"></script>
+  <script src="js/content/azmoon-s02.js"></script>
+  <script src="js/content/azmoon-s03.js"></script>
+  <script src="js/content/azmoon-s04.js"></script>
+  <script src="js/content/azmoon-s05.js"></script>
+  <script src="js/content/azmoon-s06.js"></script>
+  <script src="js/content/azmoon-s07.js"></script>
+  <script src="js/content/azmoon-s08.js"></script>
+  <script src="js/content/azmoon-s09.js"></script>
+  <script src="js/content/bank-setayesh.js"></script>
+  <script src="js/content/bank-d01.js"></script>
+  <script src="js/content/bank-d02.js"></script>
+  <script src="js/content/bank-d03.js"></script>
+  <script src="js/content/bank-d05.js"></script>
+  <script src="js/content/bank-d06.js"></script>
+  <script src="js/content/bank-d07.js"></script>
+  <script src="js/content/bank-d08.js"></script>
+  <script src="js/content/bank-d09.js"></script>
+  <script src="js/content/bank-d10.js"></script>
+  <script src="js/content/bank-d11.js"></script>
+  <script src="js/content/bank-d12.js"></script>
+  <script src="js/content/bank-d13.js"></script>
+  <script src="js/content/bank-d14.js"></script>
+  <script src="js/content/bank-d16.js"></script>
+  <script src="js/content/bank-d17.js"></script>
+  <script src="js/content/bank-d18.js"></script>
+  <script src="js/content/bank-niyayesh.js"></script>
+  <script src="js/content/bank-tarkibi1.js"></script>
+  <script src="js/content/bank-tarkibi2.js"></script>
+  <script src="js/content/bank-tarkibi3.js"></script>
+  <!-- واژه‌نامه / ایهام / استعاره (فلش‌کارت لایتنر) -->
+  <script src="js/content/vazhe-u1.js"></script>
+  <script src="js/content/vazhe-u2.js"></script>
+  <script src="js/content/vazhe-u3.js"></script>
+  <script src="js/content/iham-u1.js"></script>
+  <script src="js/content/esteare-u1.js"></script>
+  <script src="js/content/vabaste-u1.js"></script>
+  <script src="js/content/qarabat-u1.js"></script>
+  <script src="js/content/qarabat-u2.js"></script>
+  <script src="js/content/qarabat-u3.js"></script>
+  <script src="js/content/qarabat-u4.js"></script>
+  <script src="js/content/qarabat-u5.js"></script>
+  <script src="js/content/qarabat-u6.js"></script>
+  <script src="js/content/placement.js"></script>
+  <script src="js/content/chalesh.js"></script>
+  <script src="js/content/finder.js"></script>
+  <script src="js/content/nahayi-01.js"></script>
+  <script src="js/content/nahayi-02.js"></script>
+  <script src="js/content/nahayi-03.js"></script>
+  <script src="js/content/nahayi-04.js"></script>
+  <script src="js/content/nahayi-05.js"></script>
+  <script src="js/content/nahayi-06.js"></script>
+  <script src="js/content/nahayi-07.js"></script>
+  <script src="js/content/nahayi-08.js"></script>
+  <script src="js/content/nahayi-09.js"></script>
+  <script src="js/content/nahayi-10.js"></script>
+  <script src="js/content/nahayi-11.js"></script>
+  <script src="js/content/nahayi-12.js"></script>
+  <script src="js/content/nahayi-13.js"></script>
+  <script src="js/content/nahayi-14.js"></script>
+  <script src="js/content/nahayi-15.js"></script>
+  <script src="js/content/nahayi-16.js"></script>
+  <script src="js/content/nahayi-17.js"></script>
+  <script src="js/content/nahayi-18.js"></script>
+  <script src="js/content/nahayi-19.js"></script>
+  <script src="js/content/nahayi-20.js"></script>
+  <script src="js/content/nahayi-21.js"></script>
+  <script src="js/content/nahayi-22.js"></script>
+  <script src="js/content/nahayi-23.js"></script>
+  <script src="js/content/nahayi-24.js"></script>
+  <script src="js/content/nahayi-25.js"></script>
+  <script src="js/content/nahayi-27.js"></script>
+  <script src="js/content/nahayi-28.js"></script>
+  <script src="js/content/nahayi-29.js"></script>
+  <script src="js/content/nahayi-30.js"></script>
+  <script src="js/content/nahayi-31.js"></script>
+  <script src="js/content/nahayi-32.js"></script>
+  <script src="js/content/nahayi-33.js"></script>
+  <script src="js/content/nahayi-34.js"></script>
+  <script src="js/content/nahayi-35.js"></script>
+  <script src="js/content/nahayi-36.js"></script>
+  <script src="js/content/nahayi-40.js"></script>
+  <script src="js/content/nahayi-41.js"></script>
+  <script src="js/content/nahayi-42.js"></script>
+  <script src="js/content/nahayi-43.js"></script>
+  <script src="js/content/nahayi-44.js"></script>
+  <script src="js/content/nahayi-45.js"></script>
+  <script src="js/content/nahayi-46.js"></script>
+  <script src="js/content/nahayi-47.js"></script>
+  <script src="js/content/nahayi-48.js"></script>
+  <script src="js/content/nahayi-49.js"></script>
+  <script src="js/content/nahayi-50.js"></script>
+  <script src="js/content/nahayi-51.js"></script>
+  <script src="js/content/nahayi-52.js"></script>
+  <script src="js/content/nahayi-53.js"></script>
+  <script src="js/content/nahayi-54.js"></script>
+  <!-- انگیزش: نشان‌ها، روزهای فعال (کلید adabiat12.gami.v1) -->
+  <script src="js/gami.js"></script>
+  <!-- فاز ۳ «انگیزش» (۲.۲): شمارش معکوس، مأموریت‌ها، یخ زنجیره، وادی‌ها، نقاط ضعف، آنبوردینگ -->
+  <script src="js/motiv.js"></script>
+  <script src="js/fx.js"></script>
+  <!-- فاز ۴ «بومی اندروید» (۲.۳): یادآوری، ویجت، کارنامه‌ی هفتگی -->
+  <script src="js/native.js"></script>
+  <script src="js/valleys.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  </script>
+</body>
+</html>

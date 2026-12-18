@@ -1,0 +1,31 @@
+{
+ "name": "هدهد | ادبیات فارسی دوازدهم",
+ "short_name": "هدهد",
+ "description": "آموزش و تمرین ادبیات فارسی دوازدهم، قدم‌به‌قدم تا امتحان نهایی",
+ "lang": "fa",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#15123A",
+ "theme_color": "#15123A",
+ "icons": [
+  {
+   "src": "img/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
